@@ -16,8 +16,8 @@ exports.OrdersService = void 0;
 const common_1 = require("@nestjs/common");
 const client_1 = require("../../generated/prisma/client");
 const microservices_1 = require("@nestjs/microservices");
-const config_1 = require("../config");
 const rxjs_1 = require("rxjs");
+const config_1 = require("../config");
 let OrdersService = class OrdersService extends client_1.PrismaClient {
     productsClient;
     logger = new common_1.Logger('OrdersService');
@@ -116,6 +116,7 @@ let OrdersService = class OrdersService extends client_1.PrismaClient {
                 }
             }
         });
+        console.log(order);
         if (!order) {
             throw new microservices_1.RpcException({
                 status: common_1.HttpStatus.NOT_FOUND,
@@ -149,7 +150,7 @@ let OrdersService = class OrdersService extends client_1.PrismaClient {
 exports.OrdersService = OrdersService;
 exports.OrdersService = OrdersService = __decorate([
     (0, common_1.Injectable)(),
-    __param(0, (0, common_1.Inject)(config_1.PRODUCT_SERVICE)),
+    __param(0, (0, common_1.Inject)(config_1.NATS_SERVICE)),
     __metadata("design:paramtypes", [microservices_1.ClientProxy])
 ], OrdersService);
 //# sourceMappingURL=orders.service.js.map

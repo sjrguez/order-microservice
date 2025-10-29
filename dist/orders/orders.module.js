@@ -22,11 +22,10 @@ exports.OrdersModule = OrdersModule = __decorate([
         imports: [
             microservices_1.ClientsModule.register([
                 {
-                    name: config_1.PRODUCT_SERVICE,
-                    transport: microservices_1.Transport.TCP,
+                    name: config_1.NATS_SERVICE,
+                    transport: microservices_1.Transport.NATS,
                     options: {
-                        host: config_1.envs.PRODUCT_MICROSERVICE_HOST,
-                        port: config_1.envs.PRODUCT_MICROSERVICE_PORT,
+                        servers: config_1.envs.NATS_SERVERS
                     }
                 },
             ]),

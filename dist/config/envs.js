@@ -39,9 +39,13 @@ const joi = __importStar(require("joi"));
 const envVarsSchema = joi.object({
     PORT: joi.number().required(),
     PRODUCT_MICROSERVICE_HOST: joi.string().required(),
-    PRODUCT_MICROSERVICE_PORT: joi.number().required()
+    PRODUCT_MICROSERVICE_PORT: joi.number().required(),
+    NATS_SERVERS: joi.array().items(joi.string()).required()
 }).unknown(true);
-const { error, value } = envVarsSchema.validate(process.env);
+const { error, value } = envVarsSchema.validate({
+    ...process.env,
+    NATS_SERVERS: process.env.NATS_SERVERS?.split(',')
+});
 if (error) {
     throw new Error(`Config validation error: ${error.message}`);
 }
@@ -49,6 +53,7 @@ const envVars = value;
 exports.envs = {
     PORT: envVars.PORT,
     PRODUCT_MICROSERVICE_HOST: envVars.PRODUCT_MICROSERVICE_HOST,
-    PRODUCT_MICROSERVICE_PORT: envVars.PRODUCT_MICROSERVICE_PORT
+    PRODUCT_MICROSERVICE_PORT: envVars.PRODUCT_MICROSERVICE_PORT,
+    NATS_SERVERS: envVars.NATS_SERVERS,
 };
 //# sourceMappingURL=envs.js.map

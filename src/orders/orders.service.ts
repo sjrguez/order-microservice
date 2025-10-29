@@ -4,14 +4,14 @@ import { PrismaClient } from '../../generated/prisma/client';
 import { ClientProxy, RpcException } from '@nestjs/microservices';
 import { OrderPaginationDto } from './dto/order-pagination.dto';
 import { ChangeOrderStatusDto } from './dto/change-order-status.dto';
-import { PRODUCT_SERVICE } from 'src/config';
 import { firstValueFrom } from 'rxjs';
+import { NATS_SERVICE } from 'src/config';
 
 @Injectable()
 export class OrdersService extends PrismaClient implements OnModuleInit {
   private readonly logger = new Logger('OrdersService')
   constructor(
-    @Inject(PRODUCT_SERVICE) private readonly productsClient: ClientProxy
+    @Inject(NATS_SERVICE) private readonly productsClient: ClientProxy
   ){
     super()
   }
@@ -125,6 +125,8 @@ export class OrdersService extends PrismaClient implements OnModuleInit {
           }
       }
     })
+
+    console.log(order)
 
     if(!order) {
       throw new RpcException({

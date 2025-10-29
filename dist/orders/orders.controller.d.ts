@@ -12,10 +12,10 @@ export declare class OrdersController {
             quantity: number;
             price: number;
         }[];
+        status: import("generated/prisma/client").$Enums.OrderStatus;
         id: string;
         totalAmount: number;
         totalItems: number;
-        status: import("generated/prisma/client").$Enums.OrderStatus;
         paid: boolean;
         paidAt: Date | null;
         createdAt: Date;
@@ -23,10 +23,10 @@ export declare class OrdersController {
     }>;
     findAll(orderPaginationDto: OrderPaginationDto): Promise<{
         data: {
+            status: import("generated/prisma/client").$Enums.OrderStatus;
             id: string;
             totalAmount: number;
             totalItems: number;
-            status: import("generated/prisma/client").$Enums.OrderStatus;
             paid: boolean;
             paidAt: Date | null;
             createdAt: Date;
@@ -45,20 +45,20 @@ export declare class OrdersController {
             quantity: number;
             price: number;
         }[];
+        status: import("generated/prisma/client").$Enums.OrderStatus;
         id: string;
         totalAmount: number;
         totalItems: number;
-        status: import("generated/prisma/client").$Enums.OrderStatus;
         paid: boolean;
         paidAt: Date | null;
         createdAt: Date;
         updatedat: Date;
     }>;
     changeOrderStatus(changeOrderStatusDto: ChangeOrderStatusDto): Promise<{
+        status: import("generated/prisma/client").$Enums.OrderStatus;
         id: string;
         totalAmount: number;
         totalItems: number;
-        status: import("generated/prisma/client").$Enums.OrderStatus;
         paid: boolean;
         paidAt: Date | null;
         createdAt: Date;
